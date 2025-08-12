@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realtor Connect - Test Page</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .status {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        .button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Realtor Connect</h1>
+        <p>Social media platform for realtors and mortgage loan originators</p>
+        
+        <div class="status">
+            <h3>🚀 Test Page Loaded Successfully!</h3>
+            <p>If you can see this page, your browser is working correctly.</p>
+        </div>
+        
+        <div class="status">
+            <h3>📊 Server Status</h3>
+            <p id="backend-status">Checking backend server...</p>
+            <p id="frontend-status">Checking frontend server...</p>
+        </div>
+        
+        <div>
+            <a href="http://localhost:3000" class="button" target="_blank">Open React App</a>
+            <a href="http://localhost:5001/api/health" class="button" target="_blank">Test Backend API</a>
+        </div>
+    </div>
+
+    <script>
+        // Check if servers are running
+        async function checkServers() {
+            try {
+                const backendResponse = await fetch('http://localhost:5001/api/health');
+                if (backendResponse.ok) {
+                    document.getElementById('backend-status').innerHTML = '✅ Backend server is running';
+                } else {
+                    document.getElementById('backend-status').innerHTML = '❌ Backend server error';
+                }
+            } catch (error) {
+                document.getElementById('backend-status').innerHTML = '❌ Backend server not running';
+            }
+            
+            try {
+                const frontendResponse = await fetch('http://localhost:3000');
+                if (frontendResponse.ok) {
+                    document.getElementById('frontend-status').innerHTML = '✅ Frontend server is running';
+                } else {
+                    document.getElementById('frontend-status').innerHTML = '❌ Frontend server error';
+                }
+            } catch (error) {
+                document.getElementById('frontend-status').innerHTML = '❌ Frontend server not running';
+            }
+        }
+        
+        // Check servers when page loads
+        checkServers();
+        
+        // Check every 5 seconds
+        setInterval(checkServers, 5000);
+    </script>
+</body>
+</html>
